@@ -5,4 +5,7 @@ class User < ApplicationRecord
          :recoverable, :rememberable, :validatable
 
   enum :role, { member: 0, librarian: 1 }
+  
+  has_many :borrows
+  has_many :books, through: :borrows
 end
