@@ -1,12 +1,16 @@
 class BorrowBookService
+  class Error < StandardError; end
+  class AlreadyBorrowedError < Error; end
+  class NoCopiesAvailableError < Error; end
+
   def initialize(user, book)
     @user = user
     @book = book
   end
 
   def call
-    raise "No copies available" if unavailable?
-    raise "Already borrowed" if already_borrowed?
+    raise AlreadyBorrowedError, "Already borrowed" if already_borrowed?
+    raise NoCopiesAvailableError, "No copies available" if unavailable?
 
     Borrow.create!(
       user: @user,
